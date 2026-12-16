@@ -59,7 +59,7 @@ Host: Linux Mint 22.3 (Ubuntu 24.04 base), Intel Pentium Silver N5030, 3.7 GB RA
 
 Filter `ngap`: full registration and PDU session setup in about 300 ms
 
-![NGAP messages](docs/wireshark-ngap.png)
+![NGAP messages](docs/wireshark-ngap.webp)
 
 Flow graph between gNB (127.0.0.1) and AMF (127.0.0.5)
 
