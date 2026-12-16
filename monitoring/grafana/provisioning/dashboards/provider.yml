@@ -1,0 +1,7 @@
+apiVersion: 1
+providers:
+  - name: 5g-lab
+    folder: 5G Lab
+    type: file
+    options:
+      path: /var/lib/grafana/dashboards

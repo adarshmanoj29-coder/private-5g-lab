@@ -140,10 +140,26 @@ Then follow the printed commands to start the gNB and UE in two terminals and te
 ## Next steps
 
 - [x] Go REST API for the subscriber database, with tests, Docker and GitHub Actions CI: [5g-status-api](https://github.com/adarshmanoj29-coder/5g-status-api). A SIM provisioned through the API registers on this network.
-- [ ] Prometheus metrics from Open5GS with a Grafana dashboard
+- [x] Prometheus metrics from Open5GS with a Grafana dashboard
 - [ ] Deploy the core on k3s with Helm (on a cloud VM, the laptop has 3.7 GB RAM)
 - [ ] Multiple UEs and network slices
 
 ## Author
 
 Adarsh Manoj, M.Sc. graduate, TU Ilmenau · [LinkedIn](https://www.linkedin.com/in/adarsh-manoj-582450193)
+
+## Monitoring (Prometheus + Grafana)
+
+Every Open5GS network function exposes Prometheus metrics. Prometheus scrapes the AMF, SMF, UPF and PCF every 5 seconds, and a provisioned Grafana dashboard shows the live state of the core: connected gNBs and UEs, registrations, authentication (the SQN resyncs show up as auth failures), PDU sessions, user-plane traffic and memory per network function.
+
+![Grafana dashboard](docs/grafana-dashboard.png)
+
+**Validating the metrics.** Open5GS exposes N3 GTP-U packet counters at the UPF, but they stayed at 0 while pings were flowing. I cross-checked against the kernel and measured the user plane on the UPF tunnel interface `ogstun` (N6 side) with node_exporter instead. The spike in the user-plane panel is a ping from the UE.
+
+Prometheus listens on port 9091 because the network functions already use 9090. Start the monitoring stack with:
+
+```bash
+./monitoring/start-monitoring.sh
+```
+
+Grafana: http://localhost:3000, dashboard "Open5GS 5G Core" (provisioned from `monitoring/grafana/`).
