@@ -4,7 +4,7 @@ A complete 5G SA network running on a single low-end Linux laptop: a 5G core (Op
 
 Built to learn how private 5G systems work end to end, from SIM provisioning to user-plane packets.
 
-Companion project: [5g-status-api](https://github.com/adarshmanoj29-coder/5g-status-api), a Go REST API that provisions and lists subscribers in this core.
+Companion project: [5g-status-api](https://github.com/adarshmanoj29-coder/5g-status-api), a Go REST API that provisions and lists subscribers in this core, deployed on Kubernetes with Helm. Networking practice: [routing-lab](https://github.com/adarshmanoj29-coder/routing-lab) (OSPF, eBGP, VLANs).
 
 ## Result
 
