@@ -152,7 +152,7 @@ Adarsh Manoj, M.Sc. graduate, TU Ilmenau · [LinkedIn](https://www.linkedin.com/
 
 Every Open5GS network function exposes Prometheus metrics. Prometheus scrapes the AMF, SMF, UPF and PCF every 5 seconds, and a provisioned Grafana dashboard shows the live state of the core: connected gNBs and UEs, registrations, authentication (the SQN resyncs show up as auth failures), PDU sessions, user-plane traffic and memory per network function.
 
-![Grafana dashboard](docs/grafana-dashboard.png)
+![Grafana dashboard](docs/grafana-dashboard.webp)
 
 **Validating the metrics.** Open5GS exposes N3 GTP-U packet counters at the UPF, but they stayed at 0 while pings were flowing. I cross-checked against the kernel and measured the user plane on the UPF tunnel interface `ogstun` (N6 side) with node_exporter instead. The spike in the user-plane panel is a ping from the UE.
 
