@@ -17,7 +17,7 @@ Companion project: [5g-status-api](https://github.com/adarshmanoj29-coder/5g-sta
 
 ```
  network namespace "ue1"                       host
-┌────────────────────────┐        ┌────────────────────────────────────────────┐
+┌────────────────────────┐        ┌─────────────────────────────────────────────┐
 │ nr-ue (UERANSIM)       │  veth  │ nr-gnb ──NGAP/SCTP:38412──► AMF (127.0.0.5) │
 │ uesimtun0  10.45.0.x   │◄──────►│   │                          │              │
 │ veth-ue    10.200.1.2  │  RLS   │   └──GTP-U/UDP:2152──► UPF (127.0.0.7)      │
@@ -27,7 +27,7 @@ Companion project: [5g-status-api](https://github.com/adarshmanoj29-coder/5g-sta
                                   │                       internet              │
                                   │  NRF, SMF, AUSF, UDM, UDR, PCF, NSSF, BSF   │
                                   │  MongoDB 4.4 (Docker) - subscriber database │
-                                  └────────────────────────────────────────────┘
+                                  └─────────────────────────────────────────────┘
 ```
 
 ## Stack
@@ -40,6 +40,7 @@ Companion project: [5g-status-api](https://github.com/adarshmanoj29-coder/5g-sta
 | Linux network namespace + veth | Isolates the UE like a separate device |
 | iptables NAT, sysctl | Routes UE traffic to the internet |
 | Wireshark | NGAP, NAS-5GS and GTP-U analysis |
+| Prometheus, node_exporter, Grafana (Docker) | Metrics and live dashboard of the core |
 
 Host: Linux Mint 22.3 (Ubuntu 24.04 base), Intel Pentium Silver N5030, 3.7 GB RAM.
 
@@ -153,6 +154,7 @@ Then follow the printed commands to start the gNB and UE in two terminals and te
 - SIM provisioning (IMSI, K, OPc) and the 5G AKA flow including SQN resynchronisation
 - Linux networking for telecom: TUN interfaces, network namespaces, veth pairs, iptables NAT and FORWARD, rp_filter
 - Reading protocol traces in Wireshark to debug a network instead of guessing
+- Monitoring network functions with Prometheus and Grafana, and validating metrics against the kernel instead of trusting them blindly
 
 ## Next steps
 
